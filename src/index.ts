@@ -12,9 +12,22 @@ const escapeHtml = (text: string): string =>
 // Dialog texts. The language comes from Joplin's own `locale` setting.
 // English is the fallback; add a language by adding an entry here.
 const dialogStrings = {
-	en: { title: 'Title', content: 'Content', defaultTitle: 'Spoiler', defaultBody: 'Content' },
-	ru: { title: 'Заголовок', content: 'Содержимое', defaultTitle: 'Спойлер', defaultBody: 'Содержимое' },
+	en: { title: 'Title', color: 'Color', content: 'Content', defaultTitle: 'Spoiler', defaultBody: 'Content' },
+	ru: { title: 'Заголовок', color: 'Цвет', content: 'Содержимое', defaultTitle: 'Спойлер', defaultBody: 'Содержимое' },
 };
+
+// Bootstrap-style colors. `value` goes after ":[" in the markup; the first entry
+// is the default look and adds nothing. `rgb` is only used for the swatches.
+const spoilerColors = [
+	{ value: '', name: 'secondary', rgb: '128, 128, 128' },
+	{ value: 'primary', name: 'primary', rgb: '13, 110, 253' },
+	{ value: 'success', name: 'success', rgb: '25, 135, 84' },
+	{ value: 'danger', name: 'danger', rgb: '220, 53, 69' },
+	{ value: 'warning', name: 'warning', rgb: '255, 193, 7' },
+	{ value: 'info', name: 'info', rgb: '13, 202, 240' },
+	{ value: 'light', name: 'light', rgb: '248, 249, 250' },
+	{ value: 'dark', name: 'dark', rgb: '33, 37, 41' },
+];
 
 const getDialogStrings = async () => {
 	try {
@@ -60,11 +73,17 @@ joplin.plugins.register({
 					return;
 				}
 
+				const swatchesHtml = spoilerColors.map((c, i) =>
+					`<label class="swatch" title="${c.name}"><input type="radio" name="color" value="${c.value}"${i === 0 ? ' checked' : ''} /><span style="background: rgb(${c.rgb})"></span></label>`
+				).join('');
+
 				await joplin.views.dialogs.setHtml(dialogHandle, `
 					<div class="wrap">
 						<form name="spoiler">
 							<label class="field-label" for="title">${t.title}</label>
 							<input type="text" id="title" name="title" value="${escapeHtml(t.defaultTitle)}" autofocus />
+							<span class="field-label">${t.color}</span>
+							<div class="swatches">${swatchesHtml}</div>
 							<label class="field-label" for="body">${t.content}</label>
 							<textarea id="body" name="body">${escapeHtml(selectedText)}</textarea>
 						</form>
@@ -91,6 +110,19 @@ joplin.plugins.register({
 						}
 						input:focus, textarea:focus { border-color: rgba(128, 128, 128, 0.95); }
 						textarea { height: 170px; resize: none; display: block; }
+						.swatches { display: flex; gap: 10px; padding: 2px 0 4px; }
+						.swatch { position: relative; cursor: pointer; }
+						.swatch input { position: absolute; opacity: 0; width: 0; height: 0; padding: 0; border: 0; }
+						.swatch span {
+							display: block;
+							width: 24px;
+							height: 24px;
+							border-radius: 50%;
+							box-sizing: border-box;
+							box-shadow: inset 0 0 0 1px rgba(128, 128, 128, 0.5);
+						}
+						.swatch input:checked + span { outline: 2px solid currentColor; outline-offset: 2px; }
+						.swatch input:focus-visible + span { outline: 2px dashed currentColor; outline-offset: 2px; }
 					</style>
 				`);
 
@@ -108,7 +140,11 @@ joplin.plugins.register({
 				const title = (form.title || t.defaultTitle).replace(/\s*\n\s*/g, ' ').trim() || t.defaultTitle;
 				const body = (form.body || '').trim() || t.defaultBody;
 
-				const spoilerText = `:[\n${title}\n\n${body}\n\n]:`;
+				// Only known color names are accepted; anything else means the default look
+				const chosen = String(form.color || '');
+				const color = spoilerColors.some(c => c.value !== '' && c.value === chosen) ? chosen : '';
+
+				const spoilerText = `:[${color ? ' ' + color : ''}\n${title}\n\n${body}\n\n]:`;
 				if (selectedText) {
 					// Remove the selected text first; its content is already in the dialog
 					await joplin.commands.execute('replaceSelection', '');

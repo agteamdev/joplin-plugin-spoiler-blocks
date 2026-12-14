@@ -39,7 +39,7 @@ To create a spoiler block, you can:
 - press the `Spoiler block` button in the editor toolbar, or
 - use the shortcut `Ctrl + Alt + P`
 
-A dialog opens with two fields: **Title** and **Content**. If you selected text
+A dialog opens with three fields: **Title**, **Color** and **Content**. If you selected text
 before opening it, the selection is placed into the Content field and replaced when you insert.
 After insertion you can edit the block directly in the note.
 
@@ -79,6 +79,28 @@ hero.hasOwnProperty('toString'); // => false
 ]:
 ````
 
+### Colors
+
+Blocks come in the Bootstrap theme colors. Pick one in the dialog, or write the color name
+after `:[` on the first line:
+
+```
+:[ danger
+Spoiler title here...
+
+Spoiler body text here...
+
+]:
+```
+
+Available colors: `primary`, `secondary`, `success`, `danger`, `warning`, `info`, `light`, `dark`.
+
+- Without a color (or with `secondary`) the block keeps the default neutral look.
+- Color names are not case sensitive. An unknown name is ignored and the default look is used.
+- `light` and `dark` are solid colors; the others are tints that follow the Joplin theme.
+- Nested blocks can have their own colors.
+- On Joplin Mobile there is no dialog, so blocks are inserted with the default look. Add the color name by hand if you need one.
+
 ### Editing and the Rich Text editor
 
 - **Markdown view and preview**: click the title to expand or collapse the block.
@@ -98,7 +120,14 @@ To change the look of the blocks, add the following to your `userstyle.css`:
 
 /* The expandable body */
 .summary-content {}
+
+/* A color variant of the block */
+.spoiler-block.spoiler-danger {}
 ```
+
+Variant classes are `.spoiler-primary`, `.spoiler-secondary`, `.spoiler-success`, `.spoiler-danger`,
+`.spoiler-warning`, `.spoiler-info`, `.spoiler-light` and `.spoiler-dark`. The tint colors are set with
+the CSS variable `--sp-rgb`, for example `.spoiler-block.spoiler-danger { --sp-rgb: 200, 30, 60; }`.
 
 ### Exporting and printing
 
@@ -127,6 +156,7 @@ To change this, use the following in your `userstyle.css`:
 - Inline spoilers (`%%spoiler%%`) are removed.
 - The block is restyled: smaller, with colours that follow the Joplin theme.
 - A dialog for the title and content opens on insertion.
+- Blocks can use Bootstrap-style colors.
 - The plugin is renamed to `Spoilers blocks` with the id `joplin.plugin.spoiler.blocks`.
 
 Existing blocks in the `:[ ]:` format keep working.
@@ -138,4 +168,4 @@ Existing blocks in the `:[ ]:` format keep working.
 
 ## Notes
 
-- **There might be bugs**. Report them in the [issues of this repository](https://github.com/agteamdev/joplin-plugin-spoiler/issues).
+- **There might be bugs**. Report them in the [issues of this repository](https://github.com/agteamdev/joplin-plugin-spoiler-blocks/issues).

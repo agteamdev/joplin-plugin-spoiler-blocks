@@ -1,6 +1,6 @@
 {
   "name": "joplin-plugin-spoiler-blocks",
-  "version": "2.0.2",
+  "version": "2.1.0",
   "description": "Plugin to hide/show content using spoiler blocks in Joplin notes",
   "author": "agteamdev",
   "license": "MIT",
