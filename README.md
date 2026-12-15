@@ -2,7 +2,7 @@
 
 Collapsible spoiler blocks for Joplin notes: a title that expands to show the body, in eight Bootstrap-style colors. The blocks follow the Joplin light and dark themes.
 
-> **This is a fork.** Based on *Spoilers* by Martin Korelič ([martinkorelic/joplin-plugin-spoilers](https://github.com/martinkorelic/joplin-plugin-spoilers)), which declares the MIT license. This fork keeps only the spoiler block, restyles it and changes how it is inserted. See [Changes from the original plugin](#changes-from-the-original-plugin).
+> **This is a fork.** Based on *Spoilers* by Martin Korelič ([martinkorelic/joplin-plugin-spoilers](https://github.com/martinkorelic/joplin-plugin-spoilers)). This fork keeps only the spoiler block, restyles it and changes how it is inserted. See [Changes from the original plugin](#changes-from-the-original-plugin).
 
 **Note**: Requires Joplin 2.9 or newer. Tested with Joplin 3.7.
 
@@ -175,4 +175,4 @@ Existing blocks in the `:[ ]:` format keep working. The full history is in the [
 ## Credits
 
 - Original plugin: Martin Korelič.
-- Fork and changes: agteamdev.
+- Fork and changes: al3xg0r.
