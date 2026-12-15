@@ -4,7 +4,7 @@
 	"app_min_version": "2.9",
 	"version": "2.1.0",
 	"name": "Spoilers blocks",
-	"description": "This Joplin plugin adds spoiler blocks: a title that expands to show an extendable body. The block adapts to light and dark themes.",
+	"description": "This Joplin plugin adds spoiler blocks: a title that expands to show an extendable body. Eight Bootstrap-style colors; the block adapts to light and dark themes.",
 	"author": "al3xg0r",
 	"homepage_url": "https://github.com/agteamdev/joplin-plugin-spoiler-blocks",
 	"repository_url": "https://github.com/agteamdev/joplin-plugin-spoiler-blocks",
@@ -15,14 +15,35 @@
 		"256": "docs/icon_256.png"
 	},
 	"promo_tile": {
-		"src": "docs/spoiler-blocks.png"
+		"src": "https://raw.githubusercontent.com/agteamdev/joplin-plugin-spoiler-blocks/main/docs/spoiler-blocks.png",
+		"label": "Spoilers blocks: a note with a collapsible title bar and a crossed-out eye, next to the plugin name"
 	},
+	"screenshots": [
+		{
+			"src": "https://raw.githubusercontent.com/agteamdev/joplin-plugin-spoiler-blocks/main/docs/screenshot-overview.png",
+			"label": "An expanded spoiler block and the list of colors, with collapsed blocks in every color"
+		},
+		{
+			"src": "https://raw.githubusercontent.com/agteamdev/joplin-plugin-spoiler-blocks/main/docs/screenshot-dialog.png",
+			"label": "Insert dialog with the title field, color swatches and the content field"
+		},
+		{
+			"src": "https://raw.githubusercontent.com/agteamdev/joplin-plugin-spoiler-blocks/main/docs/screenshot-colors.png",
+			"label": "All eight colors, expanded: secondary, primary, success, danger, warning, info, light and dark"
+		},
+		{
+			"src": "https://raw.githubusercontent.com/agteamdev/joplin-plugin-spoiler-blocks/main/docs/screenshot-example.png",
+			"label": "A spoiler block with a list, a code sample and a nested block"
+		}
+	],
 	"keywords": [
 		"joplin-plugin",
 		"joplin",
 		"plugin",
 		"spoiler",
-		"blocks"
+		"blocks",
+		"collapsible",
+		"colors"
 	],
 	"platforms": [
 		"desktop",
